@@ -1,3 +1,4 @@
 # Sustainability & Ethics
 
-Reflect on environmental and ethical implications of AI.
+
+To me, AI brings many benefits to society, but it also raises important environmental and ethical concerns. Training and operating AI requires enormous amounts of electricity and water, contributing to carbon emissions and putting pressure on natural resources. Ethically, AI can reinforce existing biases, spread misinformation, and threaten people's privacy. Another concern is that automation may replace human jobs, especially for workers with fewer opportunities. I believe we should not only focus on how advanced AI can become but also consider who benefits and who might be harmed. AI should develop responsibly, with transparency, fairness, and respect for both humans and the environment.

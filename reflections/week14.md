@@ -1,0 +1,9 @@
+> **Markdown help:** See [markdown-guide.md](../pages/markdown-guide.md) for formatting tips and a reflection template.
+
+# Week 14 Reflection
+
+Throughout this course, what surprised me most was realizing how deeply AI is already connected to our everyday lives, often in ways we do not consciously notice. Before this class, I mostly viewed AI as a convenient tool that could help me find information, generate ideas, or complete tasks more efficiently. However, exploring its environmental, ethical, social, and creative implications made me realize that AI is much more complicated than I initially thought.
+
+One question I am still left with is: **At what point does our reliance on AI begin to change what makes us human?** I do not necessarily believe that humanity and AI must exist in opposition. Rather, I think the real debate should be about how we choose to coexist with this technology. AI can support human creativity, but it cannot fully replace the emotions, experiences, imperfections, and personal connections that shape our identities. I believe the danger is not simply that AI might become more intelligent than humans, but that humans might gradually stop questioning, imagining, and thinking independently because AI can do these things for us.
+
+Ultimately, I see AI as a reflection of humanity itself. It carries our knowledge, creativity, biases, and contradictions. The future of AI will depend not only on how intelligent we make machines, but also on how responsibly we choose to use them. This course has taught me that perhaps the most important thing is not to ask whether AI will replace humanity, but whether we can embrace technological progress without losing the qualities that make us human.

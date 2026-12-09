@@ -2,3 +2,9 @@
 # Week 1 Reflection
 
 Reflect 1: What counts as “making” in the age of AI? What might be gained/lost when machines participate in making?
+
+Photogrammar is a typical example for “making” does not only mean creating something new from scratch. The original photographs were taken by FSA-OWI photographers, but the Photogrammar team created a brand-new way for users to experience those photographs. “Making” here includes digitizing and organizing the archive, creating metadata and classification systems, designing the map, timeline, and treemap, and deciding how users can search and interact with the collection. Human judgment is involved at almost every stage, from deciding what information to include, how photographs should be categorized to which relationships are important enough to catalog.
+
+What changes when machines participate in making is mainly the scale and way of seeing. Photogrammar uses computational systems to organize a large collection and turn it into visual patterns that would be difficult to notice manually. For example, the map makes geographic distribution visible through the intensity of the colors used, while the timeline helps users notice changes in number across time. However, I do not think the machine is “making” Photogrammar by itself. The machine follows systems and categories created by people, and the patterns it displays still require human interpretation. Most of the project seems to rely on human decisions and existing archival systems, while computational tools mainly arrange how users experience the archive. 
+
+Therefore, “making” in Photogrammar is a collaboration between human judgment, historical data, and computational tools. I firmly believe that humans should always be the key in every project, and machines should only play a role in helping them.

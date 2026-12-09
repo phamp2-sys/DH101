@@ -1,3 +1,3 @@
 # About Me
 
-Introduce yourself and your interests.
+Hi everyone! I'm Serena Pham (Class of 2030), and I'm from Vietnam. I'm planning to do a double major in Finance and Data Analytics, while also thinking about minoring in Visual Arts (if possible)! I love photography, especially wildlife and nature (my spirit animal are frogs and toads!). I also love dying my hair, and I've had 6 different colors in my first semester at Denison :P. So here's my project for my fav class DH101. Hope you guys enjoy it!

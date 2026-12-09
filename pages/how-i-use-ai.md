@@ -1,3 +1,3 @@
 # How I Use AI
 
-Describe how you approach AI use in this course.
+DIn this course, I approach AI as an assistant and a supportive tool rather than a replacement for my own thinking. I use AI to brainstorm ideas, clarify concepts, organize my thoughts, and explore different perspectives when working on assignments. However, I believe the most important part of learning is still my own creativity, critical thinking, and personal interpretation. I try not to depend entirely on AI or accept everything it generates without questioning it. Instead, I treat it as a learning companion that helps me develop my ideas while ensuring that the final work reflects my own voice, understanding, and effort. 
