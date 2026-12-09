@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Serena Pham — Digital Humanities 101 portfolio, critical making archive, ethical AI reflections, and accessible web design at UCLA.">
+  <title>Serena Pham | Cyber-Botanical DH101 Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessible Skip Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient Atmospheric Layer (Decorative) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#hero" class="logo" aria-label="Serena Pham Home">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+            <path d="M12 3.5C14.5 7 14.5 11 12 12C9.5 11 9.5 7 12 3.5Z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M12 20.5C9.5 17 9.5 13 12 12C14.5 13 14.5 17 12 20.5Z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M3.5 12C7 9.5 11 9.5 12 12C11 14.5 7 14.5 3.5 12Z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M20.5 12C17 14.5 13 14.5 12 12C13 9.5 17 9.5 20.5 12Z" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo-text-group">
+          <span class="logo-name">Serena Pham</span>
+          <span class="logo-sub">DH101 // LAB</span>
+        </span>
+      </a>
+
+      <div class="nav-controls">
+        <!-- Optional Ambient Audio Toggle -->
+        <button
+          type="button"
+          id="soundToggle"
+          class="sound-toggle"
+          aria-pressed="false"
+          aria-label="Toggle ambient gallery sound"
+          title="Enable or disable soft ambient sound"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="sound-label" id="soundLabel">Sound: OFF</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">Specimens</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">Disciplines</a></li>
+            <li><a href="#resume" class="nav-link nav-cta" data-section="resume">Resume</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Chapter I: Hero Exhibition Entry -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="specimen-tag">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Exhibition 01 &bull; UCLA Digital Humanities 101</span>
+          </div>
+
+          <h1 class="hero-title">
+            Where nature meets
+            <span class="hero-serif">the critical unknown.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Serena Pham</strong>—documenting critical making, creative computation, ethical AI, and accessible digital craft across thirteen weeks of inquiry in Los Angeles.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Specimens</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#resume" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>CV / Upload Resume</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="hero-socials" aria-label="External profiles">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+              <a href="mailto:serena@example.edu" class="social-link" aria-label="Email Serena Pham">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </a>
+            </div>
+            <span class="hero-coordinates" aria-hidden="true">34.0689° N &bull; 118.4452° W</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="scanner-frame hero-scanner">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="reticle-line-h" aria-hidden="true"></div>
+            <div class="reticle-line-v" aria-hidden="true"></div>
+
+            <div class="hero-image-wrap">
+              <img
+                src="assets/hero-specimen.jpg"
+                alt="Translucent bioluminescent orchid specimen illuminated with icy cyan, electric blue, and soft lavender refraction against deep obsidian"
+                width="1152"
+                height="864"
+                fetchpriority="high"
+                class="hero-specimen-img"
+              >
+            </div>
+
+            <div class="telemetry-bar" aria-hidden="true">
+              <span>SPECIMEN // ORCHIS-01</span>
+              <span>OPTICAL REFRACTION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-text">Scroll to enter archive</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Chapter II: Editorial Narrative & Practice -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // Botanical Inquiry</span>
+          <h2 class="section-title">About Serena <span class="editorial-italic">Pham</span></h2>
+        </div>
+
+        <div class="about-spread">
+          <div class="about-visual reveal">
+            <figure class="macro-specimen-card">
+              <div class="macro-frame">
+                <img
+                  src="assets/specimen-anatomy.jpg"
+                  alt="Macro view of translucent iris petals with glowing cyan vascular veins and fine droplets"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                  class="macro-img"
+                >
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+              </div>
+              <figcaption class="macro-caption">
+                <span class="caption-code" aria-hidden="true">FIG. 02 — VASCULAR LUMEN</span>
+                <span>Where organic structure meets transparent computation.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="about-narrative reveal" data-delay="100">
+            <p class="lead-statement">
+              Blending <em>Digital Humanities</em>, interactive media, and deliberate human-centered design.
+            </p>
+            <p>
+              I believe technology should carry the clarity and care of a well-tended conservatory—rooted in community, ethical curiosity, and collaborative inquiry rather than noise.
+            </p>
+            <p>
+              Throughout UCLA DH101, I document weekly critical makes and reflections exploring digital identity, generative AI ethics, playful computation, ecological impact, and WCAG-accessible web interfaces.
+            </p>
+
+            <div class="about-metrics">
+              <div class="metric-tile">
+                <span class="metric-value">13+</span>
+                <span class="metric-label">Weekly Makes &amp; Reflections</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-value">WCAG 2.2</span>
+                <span class="metric-label">Contrast &amp; Access Priority</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Research Pillars -->
+        <div class="pillars-grid reveal" data-delay="140">
+          <article class="pillar-item">
+            <span class="pillar-index">01</span>
+            <h3 class="pillar-title">Critical Making</h3>
+            <p class="pillar-desc">Building tangible, interactive, and experimental web artifacts through curiosity, reverse engineering, and thoughtful iteration.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-index">02</span>
+            <h3 class="pillar-title">Ethical AI &amp; Transparency</h3>
+            <p class="pillar-desc">Practicing accountable generative AI use with clear attribution, labor awareness, and honest human authorship.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-index">03</span>
+            <h3 class="pillar-title">Accessible &amp; Sustainable Web</h3>
+            <p class="pillar-desc">Designing atmospheric interfaces with disciplined contrast, readable typography, keyboard clarity, and minimal footprint.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III: Curated Specimens & Course Archive -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="section-kicker">02 // Digital Exhibition</span>
+            <h2 class="section-title">Curated <span class="editorial-italic">Specimens</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Featured critical making artifacts and foundational essays from DH101—select any specimen to inspect its full Markdown record.
+          </p>
+        </div>
+
+        <!-- Asymmetrical Featured Gallery -->
+        <div class="featured-gallery">
+          <!-- Primary Wide Specimen -->
+          <article class="specimen-card specimen-featured reveal">
+            <div class="specimen-featured-inner">
+              <div class="specimen-meta-top">
+                <span class="specimen-pill">Week 03 &bull; Critical Make</span>
+                <span class="specimen-code" aria-hidden="true">ID // MK-03</span>
+              </div>
+              <h3 class="specimen-title">Selfie &amp; Digital Identity</h3>
+              <p class="specimen-desc">
+                An investigation into self-portraiture, mediated avatars, and how algorithmic curation shapes authenticity and personal expression online.
+              </p>
+              <div class="specimen-tags">
+                <span>Identity</span>
+                <span>Portraiture</span>
+                <span>Critical Media</span>
+              </div>
+              <div class="specimen-footer">
+                <a href="makes/week03.md" class="specimen-link" data-md-path="makes/week03.md" data-md-title="Week 03 — Selfie & Digital Identity">
+                  <span>Inspect Make Record</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary Specimen 2 -->
+          <article class="specimen-card reveal" data-delay="90">
+            <div class="specimen-meta-top">
+              <span class="specimen-pill">Week 01 &bull; Reflection</span>
+              <span class="specimen-code" aria-hidden="true">ID // RF-01</span>
+            </div>
+            <h3 class="specimen-title">Foundations of Digital Humanities</h3>
+            <p class="specimen-desc">
+              Examining what counts as “making” when computational systems participate in cultural interpretation and storytelling.
+            </p>
+            <div class="specimen-tags">
+              <span>Theory</span>
+              <span>Authorship</span>
+              <span>DH101</span>
+            </div>
+            <div class="specimen-footer">
+              <a href="reflections/week01.md" class="specimen-link" data-md-path="reflections/week01.md" data-md-title="Week 01 — Foundations of Digital Humanities">
+                <span>Read Reflection</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Secondary Specimen 3 -->
+          <article class="specimen-card reveal" data-delay="160">
+            <div class="specimen-meta-top">
+              <span class="specimen-pill">Policy &bull; Transparency</span>
+              <span class="specimen-code" aria-hidden="true">ID // PG-AI</span>
+            </div>
+            <h3 class="specimen-title">AI Use &amp; Ethical Practice</h3>
+            <p class="specimen-desc">
+              My living framework for working alongside generative tools with full disclosure, critical scrutiny, and environmental care.
+            </p>
+            <div class="specimen-tags">
+              <span>Ethics</span>
+              <span>Attribution</span>
+              <span>Policy</span>
+            </div>
+            <div class="specimen-footer">
+              <a href="pages/how-i-use-ai.md" class="specimen-link" data-md-path="pages/how-i-use-ai.md" data-md-title="How I Use AI — Ethical Policy">
+                <span>Read AI Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Complete Field Index (Discoverable Secondary Archive) -->
+        <div class="field-archive reveal" data-delay="120">
+          <div class="archive-header">
+            <div>
+              <h3 class="archive-title">Complete Field Index</h3>
+              <p class="archive-subtitle">Browse all 12 critical makes, 13 weekly reflections, and foundational course essays.</p>
+            </div>
+            <div class="archive-tabs" role="tablist" aria-label="Course archive categories">
+              <button type="button" class="archive-tab active" role="tab" aria-selected="true" data-filter="makes" id="tab-makes">Makes (12)</button>
+              <button type="button" class="archive-tab" role="tab" aria-selected="false" data-filter="reflections" id="tab-reflections">Reflections (13)</button>
+              <button type="button" class="archive-tab" role="tab" aria-selected="false" data-filter="essays" id="tab-essays">Essays (5)</button>
+            </div>
+          </div>
+
+          <div id="archiveGrid" class="archive-grid" role="tabpanel" aria-labelledby="tab-makes">
+            <!-- Populated cleanly via JS with accessible links to every existing .md file -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Disciplines & Technical Matrix -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="disciplines-top">
+          <div class="disciplines-intro reveal">
+            <span class="section-kicker">03 // Methodology Matrix</span>
+            <h2 class="section-title">Disciplines &amp; <span class="editorial-italic">Craft</span></h2>
+            <p class="section-subtitle">
+              A synthesis of semantic web engineering, humanistic inquiry, and values-led interaction design.
+            </p>
+          </div>
+          <div class="disciplines-emblem reveal" data-delay="100" aria-hidden="true">
+            <img
+              src="assets/specimen-archive.jpg"
+              alt=""
+              width="1024"
+              height="1024"
+              loading="lazy"
+              class="disciplines-lotus-img"
+            >
+          </div>
+        </div>
+
+        <div class="skills-matrix">
+          <div class="matrix-panel reveal">
+            <div class="matrix-head">
+              <span class="matrix-code">01 / TECH</span>
+              <h3>Web &amp; Creative Tech</h3>
+            </div>
+            <ul class="matrix-list">
+              <li>HTML5 Semantic Architecture</li>
+              <li>Modern CSS3 &amp; Design Tokens</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Git &amp; GitHub Workflows</li>
+              <li>Structured Markdown</li>
+            </ul>
+          </div>
+
+          <div class="matrix-panel reveal" data-delay="90">
+            <div class="matrix-head">
+              <span class="matrix-code">02 / HUMANITIES</span>
+              <h3>Humanities &amp; Methods</h3>
+            </div>
+            <ul class="matrix-list">
+              <li>Data Visualization</li>
+              <li>Interactive Mapping</li>
+              <li>Text &amp; Distant Reading</li>
+              <li>Digital Archiving</li>
+              <li>Critical Making</li>
+            </ul>
+          </div>
+
+          <div class="matrix-panel reveal" data-delay="180">
+            <div class="matrix-head">
+              <span class="matrix-code">03 / VALUES</span>
+              <h3>Values &amp; Design</h3>
+            </div>
+            <ul class="matrix-list">
+              <li>Accessibility (WCAG a11y)</li>
+              <li>Human-Centered UX</li>
+              <li>Digital Sustainability</li>
+              <li>Empathy &amp; AI Ethics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter V: Resume / CV Document Chamber -->
+    <section id="resume" class="section resume-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // Curriculum Vitae</span>
+          <h2 class="section-title">Document <span class="editorial-italic">Dossier</span></h2>
+          <p class="section-subtitle">
+            Upload a resume directly to preview, store locally in your browser, and download at any time.
+          </p>
+        </div>
+
+        <div class="resume-wrapper reveal" data-delay="100">
+          <!-- Accessible Status Notification -->
+          <div id="resumeStatusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+          <!-- Dropzone State -->
+          <div id="resumeDropzone" class="resume-dropzone">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <input
+              type="file"
+              id="resumeFileInput"
+              class="file-input"
+              aria-label="Upload resume file (PDF, DOC, or DOCX up to 15MB)"
+              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            />
+            <div class="dropzone-content">
+              <div class="upload-icon-circle" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="dropzone-title">Deposit Serena’s Resume</h3>
+              <p class="dropzone-desc">Drag and drop your document here, or <span class="browse-link">browse local files</span></p>
+              <p class="dropzone-format">Accepted formats: <strong>PDF</strong>, <strong>DOC</strong>, <strong>DOCX</strong> &bull; Max 15 MB</p>
+            </div>
+          </div>
+
+          <!-- Active Resume Viewer Card -->
+          <div id="resumeActiveCard" class="resume-active-card hidden">
+            <div class="resume-card-header">
+              <div class="resume-file-info">
+                <div class="file-badge" id="fileBadge">PDF</div>
+                <div>
+                  <h3 class="file-name" id="fileName">serena_pham_resume.pdf</h3>
+                  <p class="file-meta">
+                    <span id="fileSize">0 KB</span> &bull;
+                    <span id="fileDate">Just now</span>
+                  </p>
+                </div>
+              </div>
+              <div class="resume-card-actions">
+                <a id="downloadResumeBtn" href="#" download="serena_pham_resume.pdf" class="btn btn-sm btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Download</span>
+                </a>
+                <button type="button" id="openNewTabBtn" class="btn btn-sm btn-secondary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  <span>Open Tab</span>
+                </button>
+                <button type="button" id="replaceResumeBtn" class="btn btn-sm btn-secondary">
+                  Replace
+                </button>
+                <button type="button" id="deleteResumeBtn" class="btn btn-sm btn-danger" aria-label="Remove stored resume" title="Remove Resume">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Delete Confirmation -->
+            <div id="resumeConfirmBar" class="confirm-bar hidden" role="alertdialog" aria-labelledby="confirmPromptText">
+              <span id="confirmPromptText">Remove the stored resume from browser storage?</span>
+              <div class="confirm-actions">
+                <button type="button" id="confirmDeleteYes" class="btn btn-sm btn-danger">Confirm Remove</button>
+                <button type="button" id="confirmDeleteNo" class="btn btn-sm btn-secondary">Cancel</button>
+              </div>
+            </div>
+
+            <!-- PDF In-Page Preview Container -->
+            <div id="pdfPreviewContainer" class="pdf-preview-container">
+              <iframe id="pdfPreviewFrame" title="Serena Pham Resume Preview" class="pdf-frame"></iframe>
+            </div>
+
+            <!-- Non-PDF Notice -->
+            <div id="nonPdfNotice" class="non-pdf-notice hidden">
+              <p>In-page preview is optimized for PDF documents. Your Word file is safely stored in IndexedDB and ready for download above.</p>
+            </div>
+          </div>
+
+          <p class="resume-tip">
+            <strong>Local Persistence:</strong> Uploaded resumes are stored privately inside your browser’s IndexedDB so they remain available across reloads.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter VI: Contact & Closing Transmission -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // Correspondence</span>
+          <h2 class="section-title">Initiate a <span class="editorial-italic">Dialogue</span></h2>
+          <p class="section-subtitle">
+            Interested in collaborating on digital humanities research, critical making, or accessible design?
+          </p>
+        </div>
+
+        <div class="contact-card reveal" data-delay="100">
+          <div class="contact-info">
+            <div class="contact-botanical-bg" aria-hidden="true">
+              <img
+                src="assets/specimen-archive.jpg"
+                alt=""
+                width="1024"
+                height="1024"
+                loading="lazy"
+              >
+            </div>
+            <div class="contact-info-inner">
+              <span class="contact-code">CHANNEL // OPEN</span>
+              <h3>Let’s Connect</h3>
+              <p>
+                Whether you want to collaborate on a critical make, exchange ideas on ethical AI, or discuss digital humanities work, my inbox is open.
+              </p>
+
+              <ul class="contact-methods">
+                <li class="method-item">
+                  <span class="method-label">Email</span>
+                  <a href="mailto:serena@example.edu">serena@example.edu</a>
+                </li>
+                <li class="method-item">
+                  <span class="method-label">Location</span>
+                  <span>Los Angeles, CA</span>
+                </li>
+                <li class="method-item">
+                  <span class="method-label">Cohort</span>
+                  <span>UCLA &bull; DH101</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Ada Lovelace" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Your Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="collaborator@ucla.edu" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Share a note on critical making, DH101, or collaboration..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Transmission</button>
+            <div id="contactStatus" class="form-status hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-identity">
+        <span class="footer-name">Serena Pham</span>
+        <span class="footer-meta">Digital Humanities 101 &bull; Cyber-Botanical Archive</span>
+      </div>
+      <nav class="footer-links" aria-label="Documentation and policy links">
+        <a href="pages/about.md" data-md-path="pages/about.md" data-md-title="About Me">About</a>
+        <a href="pages/accessibility.md" data-md-path="pages/accessibility.md" data-md-title="Accessibility Statement">Accessibility</a>
+        <a href="pages/sustainability.md" data-md-path="pages/sustainability.md" data-md-title="Sustainability & Ethics">Sustainability</a>
+        <a href="pages/markdown-guide.md" data-md-path="pages/markdown-guide.md" data-md-title="Markdown Guide">Markdown Guide</a>
+        <a href="#hero" class="back-to-top">Top &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Specimen Markdown Reader Modal -->
+  <div id="specimenModal" class="specimen-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modalPathLabel">ARCHIVE // SPECIMEN</span>
+          <h2 class="modal-title" id="modalTitle">Specimen Document</h2>
+        </div>
+        <div class="modal-header-actions">
+          <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Open Raw .md</a>
+          <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close specimen reader">&times;</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <p class="modal-loading">Loading specimen documentation...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
