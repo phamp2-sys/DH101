@@ -2,7 +2,7 @@
 
 ## The Artifact
 
-[AI & Labor digital zine — The Ghosts in the Machine](../assets/The-ghosts-in-the-machine.pdf)
+[AI & Labor digital zine — The Ghosts in the Machine] [text](../assets/The-ghosts-in-the-machine.pdf)
 
 ## Process Notes
 
