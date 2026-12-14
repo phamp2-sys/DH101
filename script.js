@@ -1,8 +1,8 @@
 /**
  * Serena Pham — Cyber-Botanical DH101 Portfolio Controller
- * Handles navigation, scroll reveals, optional Web Audio ambient soundscape,
- * course archive filtering, Markdown specimen reader, contact form, and
- * IndexedDB resume management.
+ * Handles navigation, progressive scroll reveals, optional Web Audio ambient soundscape,
+ * complete course archive filtering, Markdown/media specimen reader, contact form,
+ * and IndexedDB resume management.
  */
 
 // ==========================================
@@ -10,21 +10,21 @@
 // ==========================================
 const ARCHIVE_DATA = {
   makes: [
-    { code: 'MK-01', title: 'Week 1 – Reverse Engineering', path: 'makes/week01.md', summary: 'Critical reverse engineering artifact and process documentation.' },
-    { code: 'MK-03', title: 'Week 3 – Selfie & Identity', path: 'makes/week03.md', summary: 'Exploration of self-portraiture, digital avatars, and mediated identity.' },
-    { code: 'MK-04', title: 'Week 4 – Comic & Storytelling', path: 'makes/week04.md', summary: 'Visual narrative composition and sequential storytelling make.' },
-    { code: 'MK-05', title: 'Week 5 – GIF & Remix Culture', path: 'makes/week05.md', summary: 'Looping motion study examining authorship and remix culture.' },
-    { code: 'MK-06', title: 'Week 6 – Text & Distant Reading', path: 'makes/week06.md', summary: 'Computational text analysis and macro-scale literary patterns.' },
-    { code: 'MK-07', title: 'Week 7 – Mapping AI Worlds', path: 'makes/week07.md', summary: 'Spatial visualization of AI infrastructure, power, and geography.' },
-    { code: 'MK-08', title: 'Week 8 – Networks of Knowledge & Power', path: 'makes/week08.md', summary: 'Network graph study on visibility and structural dynamics.' },
-    { code: 'MK-09', title: 'Week 9 – Bots & Generators', path: 'makes/week09.md', summary: 'Generative bot experiment interrogating human creativity.' },
-    { code: 'MK-10', title: 'Week 10 – Games & Play', path: 'makes/week10.md', summary: 'Interactive playful ruleset and narrative mechanics.' },
-    { code: 'MK-11', title: 'Week 11 – AI & Labor', path: 'makes/week11.md', summary: 'Critical artifact examining invisible labor behind AI systems.' },
-    { code: 'MK-12', title: 'Week 12 – AI & Ecology', path: 'makes/week12.md', summary: 'Investigation of energy, water, and ecological trade-offs of AI.' },
-    { code: 'MK-13', title: 'Week 13 – Futures of AI & Humanity', path: 'makes/week13.md', summary: 'Speculative synthesis imagining humane technological futures.' }
+    { code: 'MK-01', title: 'Week 1 – Reverse Engineering', path: 'makes/week01.md', summary: 'Reverse engineering Photogrammar: interactive maps and treemaps across U.S. FSA-OWI photography.' },
+    { code: 'MK-03', title: 'Week 3 – Selfie & Identity', path: 'makes/week03.md', summary: 'Algorithmic self-portraiture comparing DALL-E 3 prompts and personal identity.' },
+    { code: 'MK-04', title: 'Week 4 – Comic & Storytelling', path: 'makes/comic.md', summary: 'Six-panel visual comic exploring college procrastination, deadlines, and friendship.' },
+    { code: 'MK-05', title: 'Week 5 – GIF & Remix Culture', path: 'makes/week05.md', summary: 'Looping GIF remix studying humor, repetition, and internet authorship.' },
+    { code: 'MK-06', title: 'Week 6 – Text & Distant Reading', path: 'makes/week06.md', summary: 'Voyant Tools Cirrus distant-reading word frequency exploration.' },
+    { code: 'MK-07', title: 'Week 7 – Mapping AI Worlds', path: 'makes/week07.md', summary: 'Global map tracing AI headquarters, data centers, mineral mining, and digital labor.' },
+    { code: 'MK-08', title: 'Week 8 – Networks of Knowledge & Power', path: 'makes/week08.md', summary: 'Kumu network graph of the AI supply chain from raw extraction to end users.' },
+    { code: 'MK-09', title: 'Week 9 – Bots & Generators', path: 'makes/week09.md', summary: 'Generative songwriting experiment ("Brass Little Moon") exploring machine creativity.' },
+    { code: 'MK-10', title: 'Week 10 – Dot the Ladybug vs. GARDEN.EXE', path: 'makes/week10.md', summary: 'Interactive story-game about a ladybug navigating automated garden rules.' },
+    { code: 'MK-11', title: 'Week 11 – AI & Labor', path: 'makes/week11.md', summary: 'Digital zine spotlighting invisible human labor behind automated AI platforms.' },
+    { code: 'MK-12', title: 'Week 12 – AI & Ecology', path: 'makes/week12.md', summary: 'Carbon and water footprint visualization: "The Hidden Weight of a Prompt."' },
+    { code: 'MK-13', title: 'Week 13 – Futures of AI & Humanity', path: 'makes/week13.md', summary: 'Speculative MindMuse concept examining emotion, music, and neural privacy.' }
   ],
   reflections: [
-    { code: 'RF-01', title: 'Week 1 Reflection', path: 'reflections/week01.md', summary: 'What counts as “making” in the age of AI? What might be gained/lost when machines participate in making?' },
+    { code: 'RF-01', title: 'Week 1 Reflection', path: 'reflections/week01.md', summary: 'What counts as “making” in the age of AI? What might be gained/lost when machines participate?' },
     { code: 'RF-02', title: 'Week 2 Reflection', path: 'reflections/week02.md', summary: 'Can AI help us define what it means to be human, or does it reduce us to patterns?' },
     { code: 'RF-03', title: 'Week 3 Reflection', path: 'reflections/week03.md', summary: 'What does “authenticity” mean when identity is co-constructed with AI?' },
     { code: 'RF-04', title: 'Week 4 Reflection', path: 'reflections/week04.md', summary: 'Is AI a collaborator, tool, or plagiarist in storytelling?' },
@@ -36,13 +36,14 @@ const ARCHIVE_DATA = {
     { code: 'RF-10', title: 'Week 10 Reflection', path: 'reflections/week10.md', summary: 'How does AI change our relationship to play, rules, and narrative?' },
     { code: 'RF-11', title: 'Week 11 Reflection', path: 'reflections/week11.md', summary: 'Who does the invisible work of AI, and who profits from it?' },
     { code: 'RF-12', title: 'Week 12 Reflection', path: 'reflections/week12.md', summary: 'Is AI sustainable? What ecological trade-offs are we willing to accept?' },
-    { code: 'RF-13', title: 'Week 13 Reflection', path: 'reflections/week13.md', summary: 'Do we imagine AI futures as utopian, dystopian, or something in between?' }
+    { code: 'RF-13', title: 'Week 13 Reflection', path: 'reflections/week13.md', summary: 'Do we imagine AI futures as utopian, dystopian, or something in between?' },
+    { code: 'RF-14', title: 'Week 14 Reflection', path: 'reflections/week14.md', summary: 'At what point does our reliance on AI begin to change what makes us human?' }
   ],
   essays: [
-    { code: 'PG-01', title: 'About Me', path: 'pages/about.md', summary: 'Introduction, creative practice, and digital humanities interests.' },
-    { code: 'PG-02', title: 'How I Use AI', path: 'pages/how-i-use-ai.md', summary: 'Approach to ethical AI collaboration and transparent attribution.' },
-    { code: 'PG-03', title: 'Accessibility Statement', path: 'pages/accessibility.md', summary: 'Considerations for contrast, readability, and inclusive navigation.' },
-    { code: 'PG-04', title: 'Sustainability & Ethics', path: 'pages/sustainability.md', summary: 'Reflections on environmental and ethical dimensions of computation.' },
+    { code: 'PG-01', title: 'About Me', path: 'pages/about.md', summary: 'Serena Pham (Class of 2030, Denison University) — Finance, Data Analytics, Visual Arts & wildlife photography.' },
+    { code: 'PG-02', title: 'How I Use AI', path: 'pages/how-i-use-ai.md', summary: 'Approaching AI as a supportive assistant while preserving critical thinking and human voice.' },
+    { code: 'PG-03', title: 'Accessibility Statement', path: 'pages/accessibility.md', summary: 'Prioritizing strong color contrast and simple navigation for comfortable viewing.' },
+    { code: 'PG-04', title: 'Sustainability & Ethics', path: 'pages/sustainability.md', summary: 'Reflections on electricity, water, labor, bias, and responsible AI development.' },
     { code: 'PG-05', title: 'Markdown Guide', path: 'pages/markdown-guide.md', summary: 'Formatting reference and reflection documentation template.' }
   ]
 };
@@ -91,7 +92,6 @@ function initNavigation() {
     });
   }
 
-  // Active section highlight
   if ('IntersectionObserver' in window && navLinks.length > 0) {
     const sections = ['hero', 'about', 'projects', 'skills', 'resume', 'contact']
       .map((id) => document.getElementById(id))
@@ -121,10 +121,10 @@ function initNavigation() {
 }
 
 // ==========================================
-// 4. Subtle Scroll Reveal (Reduced-Motion Safe)
+// 4. Progressive Scroll Reveal (Always Accessible)
 // ==========================================
 function initScrollReveal() {
-  const revealEls = document.querySelectorAll('.reveal');
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
   if (!revealEls.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,22 +133,40 @@ function initScrollReveal() {
     return;
   }
 
+  // Reveal elements already inside or near the viewport before enabling transition hiding
+  const markVisibleInView = () => {
+    const vh = window.innerHeight || 900;
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+
+  markVisibleInView();
+  document.documentElement.classList.add('has-reveal');
+
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const delay = Number(entry.target.dataset.delay || 0);
-        if (delay > 0) {
-          entry.target.style.transitionDelay = `${delay}ms`;
-        }
         entry.target.classList.add('is-visible');
         obs.unobserve(entry.target);
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
   );
 
-  revealEls.forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      observer.observe(el);
+    }
+  });
+
+  // Safety check on scroll or anchor jump so nothing ever remains hidden
+  window.addEventListener('scroll', markVisibleInView, { passive: true });
+  window.addEventListener('hashchange', () => window.setTimeout(markVisibleInView, 120));
 }
 
 // ==========================================
@@ -172,9 +190,8 @@ function initAmbientAudio() {
     labelEl.textContent = active ? 'Sound: ON' : 'Sound: OFF';
   };
 
-  // Ethereal Fmaj9 / Dmin9 harmonic palette (calm, gallery-like)
-  const PAD_FREQS = [174.61, 220.0, 261.63, 329.63, 392.0]; // F3, A3, C4, E4, G4
-  const CHIME_NOTES = [523.25, 659.25, 783.99, 880.0, 1046.5, 587.33]; // C5, E5, G5, A5, C6, D5
+  const PAD_FREQS = [174.61, 220.0, 261.63, 329.63, 392.0];
+  const CHIME_NOTES = [523.25, 659.25, 783.99, 880.0, 1046.5, 587.33];
 
   function startSoundscape() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -196,13 +213,11 @@ function initAmbientAudio() {
     masterGain.gain.setValueAtTime(0.0001, now);
     masterGain.gain.linearRampToValueAtTime(0.075, now + 1.4);
 
-    // Warm low-pass filter for atmospheric softness
     const padFilter = audioCtx.createBiquadFilter();
     padFilter.type = 'lowpass';
     padFilter.frequency.setValueAtTime(680, now);
     padFilter.Q.setValueAtTime(0.8, now);
 
-    // Subtle stereo delay network for gallery-space reverb
     const delayNode = audioCtx.createDelay(1.0);
     delayNode.delayTime.setValueAtTime(0.42, now);
     const feedbackGain = audioCtx.createGain();
@@ -219,7 +234,6 @@ function initAmbientAudio() {
     padFilter.connect(delayNode);
     masterGain.connect(audioCtx.destination);
 
-    // Slow LFO modulating filter cutoff
     const lfo = audioCtx.createOscillator();
     const lfoGain = audioCtx.createGain();
     lfo.type = 'sine';
@@ -230,7 +244,6 @@ function initAmbientAudio() {
     lfo.start(now);
     padOscillators.push(lfo);
 
-    // Layered soft sine & triangle pad voices
     PAD_FREQS.forEach((freq, idx) => {
       const osc = audioCtx.createOscillator();
       const voiceGain = audioCtx.createGain();
@@ -245,7 +258,6 @@ function initAmbientAudio() {
       padOscillators.push(osc);
     });
 
-    // Delicate crystalline piano/bell droplets
     const scheduleChime = () => {
       if (!isPlaying || !audioCtx) return;
       const t = audioCtx.currentTime;
@@ -303,7 +315,6 @@ function initAmbientAudio() {
     sessionStorage.setItem(SESSION_KEY, 'off');
   }
 
-  // Never autoplay on page load; wait strictly for explicit user interaction
   toggleBtn.addEventListener('click', () => {
     if (isPlaying) {
       stopSoundscape();
@@ -312,7 +323,6 @@ function initAmbientAudio() {
     }
   });
 
-  // Hint if user previously enabled sound in this browsing session without autoplaying
   if (sessionStorage.getItem(SESSION_KEY) === 'on') {
     toggleBtn.title = 'Click to resume ambient gallery sound';
   }
@@ -393,7 +403,9 @@ function initSpecimenModal() {
   };
 
   const openModal = async (path, title, fallbackSummary) => {
-    lastFocusedEl = document.activeElement;
+    if (modal.classList.contains('hidden')) {
+      lastFocusedEl = document.activeElement;
+    }
     titleEl.textContent = title || 'Specimen Document';
     pathLabelEl.textContent = `ARCHIVE // ${path}`;
     rawLinkEl.href = path;
@@ -407,9 +419,8 @@ function initSpecimenModal() {
       const response = await fetch(path);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const markdown = await response.text();
-      bodyEl.innerHTML = renderMarkdownToSafeHtml(markdown);
+      bodyEl.innerHTML = renderMarkdownToSafeHtml(markdown, path);
     } catch (_) {
-      // Graceful fallback when viewed directly via file:// without local HTTP server
       bodyEl.innerHTML = `
         <blockquote>${escapeHtml(fallbackSummary || 'Open the raw Markdown file directly to inspect the complete entry.')}</blockquote>
         <p>Direct file preview requires serving the site over HTTP. You can still inspect the source document using the <strong>Open Raw .md</strong> button above.</p>
@@ -417,7 +428,6 @@ function initSpecimenModal() {
     }
   };
 
-  // Delegate clicks on any link with data-md-path
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('a[data-md-path]');
     if (!trigger) return;
@@ -448,15 +458,55 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function formatInlineMarkdown(escapedText) {
-  return escapedText
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+function resolveRelativePath(relPath, baseDocPath) {
+  if (!relPath) return '';
+  if (/^(https?:\/\/|mailto:|#)/i.test(relPath)) return relPath;
+  const baseDir = baseDocPath && baseDocPath.includes('/')
+    ? baseDocPath.slice(0, baseDocPath.lastIndexOf('/') + 1)
+    : '';
+  const parts = (baseDir + relPath).split('/');
+  const resolved = [];
+  for (const seg of parts) {
+    if (!seg || seg === '.') continue;
+    if (seg === '..') {
+      resolved.pop();
+    } else {
+      resolved.push(seg);
+    }
+  }
+  return resolved.join('/');
 }
 
-function renderMarkdownToSafeHtml(md) {
+function formatInlineMarkdown(rawText, baseDocPath) {
+  // Extract markdown images first before escaping
+  let text = escapeHtml(rawText);
+
+  // Images: ![alt](src)
+  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_m, alt, src) => {
+    const cleanSrc = resolveRelativePath(src.trim(), baseDocPath);
+    const label = alt && alt !== 'alt text' ? alt : 'Specimen artifact visual';
+    return `<figure class="modal-figure"><img src="${escapeHtml(cleanSrc)}" alt="${escapeHtml(label)}"><figcaption>${escapeHtml(label)}</figcaption></figure>`;
+  });
+
+  // Links: [text](url) — route .md links back into the modal reader
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, href) => {
+    const resolved = resolveRelativePath(href.trim(), baseDocPath);
+    if (resolved.endsWith('.md')) {
+      return `<a href="${escapeHtml(resolved)}" data-md-path="${escapeHtml(resolved)}" data-md-title="${label}">${label}</a>`;
+    }
+    return `<a href="${escapeHtml(resolved)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  });
+
+  // Bare URLs
+  text = text.replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+
+  return text
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function renderMarkdownToSafeHtml(md, baseDocPath = '') {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const html = [];
   let inList = false;
@@ -475,27 +525,46 @@ function renderMarkdownToSafeHtml(md) {
       return;
     }
 
+    // Handle embedded <iframe> tags present in course makes (Voyant, Kumu, local HTML game)
+    const iframeMatch = line.match(/^<iframe\b[^>]*\bsrc=['"]([^'"]+)['"][^>]*>/i);
+    if (iframeMatch) {
+      closeList();
+      const resolvedSrc = resolveRelativePath(iframeMatch[1], baseDocPath);
+      const isLocal = !/^https?:\/\//i.test(resolvedSrc);
+      html.push(`
+        <div class="modal-embed-card">
+          ${isLocal ? `<iframe class="modal-embed-frame" src="${escapeHtml(resolvedSrc)}" title="Embedded interactive artifact"></iframe>` : ''}
+          <div>
+            <a href="${escapeHtml(resolvedSrc)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+              ${isLocal ? 'Open Fullscreen Artifact' : 'Open External Interactive Embed'} &nearr;
+            </a>
+          </div>
+        </div>
+      `);
+      return;
+    }
+
     if (line.startsWith('### ')) {
       closeList();
-      html.push(`<h3>${formatInlineMarkdown(escapeHtml(line.slice(4)))}</h3>`);
+      html.push(`<h3>${formatInlineMarkdown(line.slice(4), baseDocPath)}</h3>`);
     } else if (line.startsWith('## ')) {
       closeList();
-      html.push(`<h2>${formatInlineMarkdown(escapeHtml(line.slice(3)))}</h2>`);
+      html.push(`<h2>${formatInlineMarkdown(line.slice(3), baseDocPath)}</h2>`);
     } else if (line.startsWith('# ')) {
       closeList();
-      html.push(`<h1>${formatInlineMarkdown(escapeHtml(line.slice(2)))}</h1>`);
+      html.push(`<h1>${formatInlineMarkdown(line.slice(2), baseDocPath)}</h1>`);
     } else if (line.startsWith('> ')) {
       closeList();
-      html.push(`<blockquote>${formatInlineMarkdown(escapeHtml(line.slice(2)))}</blockquote>`);
-    } else if (line.startsWith('- ') || line.startsWith('* ')) {
+      html.push(`<blockquote>${formatInlineMarkdown(line.slice(2), baseDocPath)}</blockquote>`);
+    } else if (line.startsWith('- ') || line.startsWith('* ') || line.startsWith('+ ')) {
       if (!inList) {
         html.push('<ul>');
         inList = true;
       }
-      html.push(`<li>${formatInlineMarkdown(escapeHtml(line.slice(2)))}</li>`);
+      html.push(`<li>${formatInlineMarkdown(line.slice(2), baseDocPath)}</li>`);
     } else {
       closeList();
-      html.push(`<p>${formatInlineMarkdown(escapeHtml(line))}</p>`);
+      html.push(`<p>${formatInlineMarkdown(line, baseDocPath)}</p>`);
     }
   });
 

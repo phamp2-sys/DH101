@@ -3,21 +3,14 @@
 ## The Artifact
 . What Is Being Made?
 ● What is the output of this project?
-+ maps to see photos taken in thousands of locations across the United
-States
++ maps to see photos taken in thousands of locations across the United States
 + a treemap to explore them categorically and thematically
-+ a timeline to concentrate on a given moment in time or a specific
-photographer
-+ individual photographers’ pages with oral histories and their pictures in the
-original order
++ a timeline to concentrate on a given moment in time or a specific photographer
++ individual photographers’ pages with oral histories and their pictures in the original order
 ● What experience does it create for the user?
-+ a thorough and structured way to browse for an image (especially when
-you’re interested in a fixed timeframe or a photographer, you can easily select
-the category), easier to explore a huge historical archive
-+ friendly page layout + simple searching system (can choose between map
-location to individual photographer by choosing subject)
-+ detailed descriptions on images + detailed information of photographers
-(audio included)
++ a thorough and structured way to browse for an image (especially when you’re interested in a fixed timeframe or a photographer, you can easily select the category), easier to explore a huge historical archive
++ friendly page layout + simple searching system (can choose between map location to individual photographer by choosing subject)
++ detailed descriptions on images + detailed information of photographers (audio included)
 + friendly for disabled people (audio)
 
 2. What Is the Project Made From? (Data)
@@ -30,9 +23,7 @@ location to individual photographer by choosing subject)
 + Office of War Information (OWI)
 + Smithsonian Archives of American Art's New Deal and the Arts project
 ● What seems missing or excluded?
-+ the photographs are only categorized in historical timeline, but not really
-representing anything from history (like they only showcased “work”, “people
-working”, etc.
++ the photographs are only categorized in historical timeline, but not really representing anything from history (like they only showcased “work”, “people working”, etc).
 + lack feelings and experience
 
 3. Tools, Algorithms, or Systems
@@ -44,12 +35,10 @@ working”, etc.
 ● Is AI used? If yes, where in the process?
 + categorizing images based on the location and themes from the archive
 + random selection of photographs (system (?) )
-+ displaying the tint degree of the colors based on how many images are there
-in that places
++ displaying the tint degree of the colors based on how many images are there in that places
 + the transcript of the interviews (could be)
 ● What steps feel automated vs. guided?
-+ I feel like this project was made manually up to 95%, rarely any of them has
-sign of AI
++ I feel like this project was made manually up to 95%, rarely any of them has sign of AI
 
 4. Human Labor & Decisions
 ● Who likely collected the data?
@@ -57,10 +46,7 @@ sign of AI
 + The Library workers then digitized and catalogued the collection
 ● Who cleaned, categorized, or interpreted it?
 + archivist Paul Vanderbilt developed classification system
-+ The project has been through collaboration with humanities scholar Lauren
-Tilton (director of the project), statistician Taylor Arnold (leads the data
-curation and analysis), Rob Nelson develops and maintains the web-based
-application, and other historians, students
++ The project has been through collaboration with humanities scholar Lauren Tilton (director of the project), statistician Taylor Arnold (leads the data curation and analysis), Rob Nelson develops and maintains the web-based application, and other historians, students
 ● Where do you see human judgment shaping the outcome?
 + in the process of choosing what data to include
 + categorizing photographs
