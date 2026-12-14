@@ -4,7 +4,7 @@
 Describe or embed your artifact here.
 My GIF shows an egg-like Roblox character running across a field with the caption: “real footage of my loving dog with unlimited food and care escaping when I open the main door for 0.003 seconds.” The character continuously runs in a loop, making the escape feel exaggerated and never-ending. The simple repeated motion matches the chaotic and energetic personality I associate with my dog, while the caption adds a more humorous, internet-style interpretation of the scene.
 
-![My GIF: dog escaping](image.png)
+![My GIF: dog escaping](../assets/Serena-Pham.gif)
 
 
 ## Process Notes
